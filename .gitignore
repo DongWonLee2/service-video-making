@@ -1,7 +1,24 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencies and build output
+node_modules/
+video/node_modules/
+video/dist/
+video/out/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+video/.env
+video/.env.*
+!video/.env.example
+
+# Logs and caches
+*.log
+.npm/
+.cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

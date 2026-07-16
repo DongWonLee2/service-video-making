@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill Video Brief"
+  short_description: "영상 요구사항을 단계적으로 인터뷰해 제작 명세로 정리"
+  default_prompt: "Use $grill-video-brief to interview me and turn my idea into a production-ready Remotion video brief."
