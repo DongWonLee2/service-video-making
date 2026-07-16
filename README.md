@@ -2,6 +2,40 @@
 
 IT 서비스 소개 영상을 반복 제작하기 위한 로컬 우선 Remotion 템플릿입니다. 기획을 먼저 확정하고, 장면 단위로 구현한 뒤, 정적 프레임과 저해상도 초안 렌더를 거쳐 최종본을 만드는 흐름을 담고 있습니다.
 
+## Quick start
+
+이 프로젝트는 [Remotion](https://www.remotion.dev/)과 React로 영상을 코드로 만드는 프로젝트입니다. Remotion을 전역으로 설치할 필요는 없으며, `video/package.json`에 필요한 버전이 고정되어 있습니다.
+
+필요한 것:
+
+- Node.js LTS와 npm
+- Git (저장소를 복제하는 경우)
+
+```powershell
+git clone https://github.com/DongWonLee2/service-video-making.git
+cd service-video-making/video
+npm ci
+npm run dev
+```
+
+`npm run dev`를 실행하면 Remotion Studio가 열립니다. 여기서 `ServiceIntroTemplate` 컴포지션을 미리보고 타임라인을 확인할 수 있습니다.
+
+Windows PowerShell에서 `npm.ps1` 실행 정책 오류가 나면, 같은 명령을 `npm.cmd ci`, `npm.cmd run dev`처럼 실행하세요.
+
+## Render commands
+
+`video/` 폴더에서 실행합니다.
+
+```powershell
+npm run lint           # ESLint + TypeScript 검사
+npm run still:check    # 대표 프레임 렌더
+npm run render:preview # 절반 크기 초안 MP4 렌더
+npm run media:inspect  # 렌더한 MP4의 코덱·크기·fps 확인
+npm run render         # 최종 크기 MP4 렌더
+```
+
+렌더 결과는 `video/out/`에 생성되며 Git에는 포함되지 않습니다.
+
 ## Repository structure
 
 ```text
@@ -46,3 +80,7 @@ npm run render
 - `node_modules/`, `video/out/`, 환경 변수 파일, 운영체제 임시 파일은 Git에서 제외됩니다.
 - 실제 서비스 캡처, 고객 정보, API 키, 상업용 폰트·음원은 올리기 전에 라이선스와 공개 가능 여부를 확인하세요.
 - 이 저장소에는 라이선스 파일이 없습니다. 공개 저장소로 배포하려면 의도에 맞는 `LICENSE`를 추가하세요.
+
+## Third-party software
+
+이 프로젝트는 `remotion` 4.0.489을 의존성으로 사용합니다. Remotion은 이 저장소에 복사되어 있지 않고 `npm ci` 실행 시 설치됩니다. 사용 조건은 [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)를 따릅니다.
